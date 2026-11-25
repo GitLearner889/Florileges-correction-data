@@ -3,3 +3,6 @@
 .RData
 .Ruserdata
 data/
+functions/functions_AN_graph.R
+functions/functions_graph.R
+functions/palettes_gestion-V2.R
