@@ -96,47 +96,48 @@ df_spe_corr4 <- df_spe_corr4 %>%
          taxon_liste_florilege = "ListeFlorileges",
          taxon_min = 'Nom_valide_minESP')
 
-
-
-### Message alerte si taxon inconnus 
+# Message alerte si taxon inconnus identifies
 if(any(is.na(df_spe_corr4$cd_nom))){
   warnings("\n\n------------------------",paste("ATTENTION", df_spe_corr4 |>  filter(is.na(cd_nom)) |> distinct(cd_nom_old) |> nrow() ,"NOUVEAUX TAXONS NON ENREGISTRES IDENTIFIES\nPensez a actualise le fichier taxref (TaxonsRevusTaxref18.xlsx)\n--------------------------\n\n "))
 }
-
+# Cas ou il n'y pas de correspondances avec liste taxref, alors taxon sont forcement hors liste Florileges (permet de continuier a utiliser le jeu de donnees meme quand pas infos) 
 df_spe_corr4 <- df_spe_corr4 %>%
   mutate(taxon_liste_florilege = ifelse(is.na(taxon_liste_florilege),0,taxon_liste_florilege))
-####
 
-
-# spare = df_spe_corr4 %>%
-#   filter(taxon_liste_florilege_old == 0 & taxon_liste_florilege == 1)
-# spare %>% View()
-
-# df_spe_corr4_GS = df_spe_corr4 %>% 
-#   mutate(cd_nom = case_when(
-#     str_detect(string = taxon, pattern = "Vicia sativa") ~ "129298",
-#     str_detect(string = taxon, pattern = "Vicia angustifolia") ~ "129109",
-#     str_detect(string = taxon, pattern = "Centaurea nigra") ~ "89653",
-#     TRUE ~ cd_nom
-#   ),
-#   taxon_liste_florilege = case_when(
-#     str_detect(string = taxon, pattern = "Vicia sativa") ~ 0,
-#     str_detect(string = taxon, pattern = "Vicia angustifolia") ~ 0,
-#     str_detect(string = taxon, pattern = "Centaurea nigra") ~ 0,
-#     TRUE ~ taxon_liste_florilege
-#   ),
-#   taxon_min = case_when(
-#     str_detect(string = taxon, pattern = "Vicia sativa") ~ "Vicia sativa",
-#     str_detect(string = taxon, pattern = "Vicia angustifolia") ~ "Vicia angustifolia",
-#     str_detect(string = taxon, pattern = "Centaurea nigra") ~ "Centaurea nigra",
-#     TRUE ~ taxon_min
-#   ))
+# Illustration des cas d'especes Florileges non renseignees commme telles 
+if(F){
+  spare = df_spe_corr4 %>%
+    filter(taxon_liste_florilege_old == 0 & taxon_liste_florilege == 1)
+  spare %>% View()
+}
 
 # En faisant ces correction on a cree des doublons de cd_noms dans les sessions
 # Suppressions des doublons
 df_spe_corr5_AM = func_fusion_especes_redond(df_spe_corr4)
-# df_spe_corr5_GS = func_fusion_especes_redond(df_spe_corr4_GS)
 
+# Choix de ne pas inclure certaines especes comme faisant partie de la liste Florileges (ex : Vicia sativa pas equivalent de Vicia segetalis).
+if(F){
+  df_spe_corr4_GS = df_spe_corr4 %>%
+    mutate(cd_nom = case_when(
+      str_detect(string = taxon, pattern = "Vicia sativa") ~ "129298",
+      str_detect(string = taxon, pattern = "Vicia angustifolia") ~ "129109",
+      str_detect(string = taxon, pattern = "Centaurea nigra") ~ "89653",
+      TRUE ~ cd_nom
+    ),
+    taxon_liste_florilege = case_when(
+      str_detect(string = taxon, pattern = "Vicia sativa") ~ 0,
+      str_detect(string = taxon, pattern = "Vicia angustifolia") ~ 0,
+      str_detect(string = taxon, pattern = "Centaurea nigra") ~ 0,
+      TRUE ~ taxon_liste_florilege
+    ),
+    taxon_min = case_when(
+      str_detect(string = taxon, pattern = "Vicia sativa") ~ "Vicia sativa",
+      str_detect(string = taxon, pattern = "Vicia angustifolia") ~ "Vicia angustifolia",
+      str_detect(string = taxon, pattern = "Centaurea nigra") ~ "Centaurea nigra",
+      TRUE ~ taxon_min
+    ))
+  df_spe_corr5_GS = func_fusion_especes_redond(df_spe_corr4_GS)
+}
 
 
 #### 5. FORMATAGE DES DONNES DE FLORES : RICHESSE ET ABONDANCE TOTALE #### 
