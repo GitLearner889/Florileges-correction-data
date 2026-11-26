@@ -19,11 +19,14 @@ df_historique = df_historique %>%
 
 # PALETTES UTILISEEs
 if(test_graph){
-  source(here("programs","palettes_gestion-V2.R"))
+  source(here("programs/palettes_gestion-V2.R"))
 }
 
 # FORMATAGE DES DONNEES
 df_gest <- mise_en_forme_variables(df_florilege_ssm)
+df_gest <- df_gest |>  # Harmobisation, prise en compte d'un changement de nom de la variable dans nouvelles extractions
+  rename(site_latitude = latitude,
+                    site_longitude = longitude)
 
 #### 1. CORRECTION - EXPORT RESIDUS  ####
 # RECUPERE INFOS EXPORT AUDREY
@@ -119,8 +122,8 @@ if(test_table){
 }
 
 # CORRECTION OU EXCLUSION DES DONNEES MAL RENSEIGNEES
-if(FALSE) # Soit enleve les donnees bizarre
-  {df_gest2 = df_gest2 %>%
+if(FALSE){ # Soit enleve les donnees bizarre
+  df_gest2 = df_gest2 %>%
     filter(Per_cat != "PRB")
   }else # Soit les corrige a la main 
       { df_gest2 = df_gest2 %>% 
@@ -137,8 +140,7 @@ if(FALSE) # Soit enleve les donnees bizarre
           TRUE ~ periodes_fauches),
           Per_cat = case_when(
             session_id == 22944 ~ 'NANSP',
-            TRUE ~ Per_cat)) 
-}
+            TRUE ~ Per_cat))}
 
 
 ###### 2.1.2 Application du filtre categoriel ######
