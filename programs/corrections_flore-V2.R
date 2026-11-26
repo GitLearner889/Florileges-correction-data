@@ -75,22 +75,18 @@ df_spe_corr3 =  df_spe_corr3 %>%
   
   
 #### 4. CORRECTION CD_NOM DIFFERENTS MEME ESPECE ####
-
+# Import fichier taxref avec toutes les associations entre les cd_nom passes et actuels
 df_taxref18 = read_excel(here("data/rdata/data_flore","TaxonsRevusTaxref18.xlsx"))
-
+# Enleve les colonnes inutiles
 df_taxref18_red <- df_taxref18 %>% 
   dplyr::select(-id,-taxon) %>% 
   distinct() %>% # probleme colonne 'taxon', avec especes de la liste florileges en double, une fois vernaculaire,une fois latin 
   dplyr::select(cd_nom,CD_REFminESP,Nom_valide_minESP,rangminESP,Groupe_taxo,Famille,ListeFlorileges)
 
-
-# df_taxref18_listflorilege = df_taxref18_red %>% 
-#   filter(ListeFlorileges == 1)
-# df_taxref18_listflorilege %>% View()
-
+# Ajoute les infos tax ref
 df_spe_corr4 = df_spe_corr3 %>% 
   left_join(df_taxref18_red,by = "cd_nom")
-
+# Renomme les colonnes pour mettre en avant les nomenclatures taxref
 df_spe_corr4 <- df_spe_corr4 %>% 
   rename(cd_nom_old = "cd_nom",
          cd_nom = "CD_REFminESP",
@@ -102,7 +98,7 @@ df_spe_corr4 <- df_spe_corr4 %>%
 
 
 
-### Modfication
+### Message alerte si taxon inconnus 
 if(any(is.na(df_spe_corr4$cd_nom))){
   warnings("\n\n------------------------",paste("ATTENTION", df_spe_corr4 |>  filter(is.na(cd_nom)) |> distinct(cd_nom_old) |> nrow() ,"NOUVEAUX TAXONS NON ENREGISTRES IDENTIFIES\nPensez a actualise le fichier taxref (TaxonsRevusTaxref18.xlsx)\n--------------------------\n\n "))
 }
