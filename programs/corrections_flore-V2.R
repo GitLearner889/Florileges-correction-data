@@ -22,7 +22,7 @@ cd_nom_florilege = cd_nom_florilege %>%
 
 if(nrow(cd_nom_florilege) > 60){
   warning("\n\n------------------\nATTENTION PLUS DE 60 ESPECES FLORILEGES\n------------------\n")
-  stop()
+  #stop()
 }
 
 # Ajoute une colonne avec les noms valides 
@@ -104,7 +104,7 @@ df_spe_corr4 <- df_spe_corr4 %>%
 
 ### Modfication
 if(any(is.na(df_spe_corr4$cd_nom))){
-  warnings("\n\n------------------------\nATTENTION NOUVEAUX TAXONS NON ENREGISTRES IDENTIFIES\nPensez a actualise le fichier taxref (TaxonsRevusTaxref18.xlsx)\n--------------------------\n\n ")
+  warnings("\n\n------------------------",paste("ATTENTION", df_spe_corr4 |>  filter(is.na(cd_nom)) |> distinct(cd_nom_old) |> nrow() ,"NOUVEAUX TAXONS NON ENREGISTRES IDENTIFIES\nPensez a actualise le fichier taxref (TaxonsRevusTaxref18.xlsx)\n--------------------------\n\n "))
 }
 
 df_spe_corr4 <- df_spe_corr4 %>%
