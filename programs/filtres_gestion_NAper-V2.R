@@ -24,9 +24,9 @@ if(test_graph){
 
 # FORMATAGE DES DONNEES
 df_gest <- mise_en_forme_variables(df_florilege_ssm)
-df_gest <- df_gest |>  # Harmobisation, prise en compte d'un changement de nom de la variable dans nouvelles extractions
+try(df_gest <- df_gest |>  # Harmobisation, prise en compte d'un changement de nom de la variable dans nouvelles extractions
   rename(site_latitude = latitude,
-                    site_longitude = longitude)
+         site_longitude = longitude))
 
 #### 1. CORRECTION - EXPORT RESIDUS  ####
 # RECUPERE INFOS EXPORT AUDREY
