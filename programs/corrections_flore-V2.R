@@ -8,12 +8,12 @@ source(here("functions","functions_operations_flore.R"))
 
 # 1. ELIMINATION DES OBSERVATIONS SANS ESPECE DETERMINEE ----
 # Existe un peu plus de 200 observations ou aucune espece n'est indique (cd_nom = 0 ou taxon = "A determiner")
-df_spe_corr0 = df_florilege_spe %>% 
+df_spe_corr1 = df_florilege_spe %>% 
   filter(cd_nom != 0)
 
 # 2. FOMRATAGE NOMMENCLATURE ESPECES LISTE FLORILEGES ----
 # Recupere les cd nom et les noms valides des especes de la liste Florileges
-cd_nom_florilege = df_spe_corr0 %>% 
+cd_nom_florilege = df_spe_corr1 %>% 
   filter(taxon_liste_florilege == 1) %>% 
   distinct(cd_nom,taxon) %>% 
   rename(taxon_corr = "taxon")
@@ -26,7 +26,7 @@ if(nrow(cd_nom_florilege) > 60){
 }
 
 # Ajoute une colonne avec les noms valides 
-df_spe_corr2 = df_spe_corr0 %>% 
+df_spe_corr2 = df_spe_corr1 %>% 
   left_join(cd_nom_florilege, by = "cd_nom")
 # Modifie la liste des noms (taxon) pour corriger tous les noms des 60 especes Florileges en nom valide.
 df_spe_corr2 = df_spe_corr2 %>% 
@@ -137,7 +137,7 @@ df_indices_diversite = func_indices_div_taxo_mat(mat_session_espece_AM)
 df_spe_corr = df_spe_corr6_AM %>% 
   filter(abond_spe != 0) 
 # Enleves les dataframes devenus inutiles
-rm(cd_nom_florilege, df_spe_corr2, df_spe_corr3, quadrat_cols, df_spe_corr4, df_spe_corr5_AM, df_spe_corr6_AM, df_taxref18, df_taxref18_red)
+rm(cd_nom_florilege, df_spe_corr1, df_spe_corr2, df_spe_corr3, quadrat_cols, df_spe_corr4, df_spe_corr5_AM, df_spe_corr6_AM, df_taxref18, df_taxref18_red)
 
 ## 6.1 Alternative ----
 
