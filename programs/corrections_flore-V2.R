@@ -8,12 +8,12 @@ source(here("functions","functions_operations_flore.R"))
 
 # 1. ELIMINATION DES OBSERVATIONS SANS ESPECE DETERMINEE ----
 # Existe un peu plus de 200 observations ou aucune espece n'est indique (cd_nom = 0 ou taxon = "A determiner")
-df_spe_corr = df_florilege_spe %>% 
+df_spe_corr0 = df_florilege_spe %>% 
   filter(cd_nom != 0)
 
 # 2. FOMRATAGE NOMMENCLATURE ESPECES LISTE FLORILEGES ----
 # Recupere les cd nom et les noms valides des especes de la liste Florileges
-cd_nom_florilege = df_spe_corr %>% 
+cd_nom_florilege = df_spe_corr0 %>% 
   filter(taxon_liste_florilege == 1) %>% 
   distinct(cd_nom,taxon) %>% 
   rename(taxon_corr = "taxon")
@@ -26,7 +26,7 @@ if(nrow(cd_nom_florilege) > 60){
 }
 
 # Ajoute une colonne avec les noms valides 
-df_spe_corr2 = df_spe_corr %>% 
+df_spe_corr2 = df_spe_corr0 %>% 
   left_join(cd_nom_florilege, by = "cd_nom")
 # Modifie la liste des noms (taxon) pour corriger tous les noms des 60 especes Florileges en nom valide.
 df_spe_corr2 = df_spe_corr2 %>% 
@@ -122,16 +122,22 @@ df_spe_corr5_AM = func_fusion_especes_redond(df_spe_corr4)
 df_spe_corr6_AM = func_abond_spe(df_spe_corr5_AM)
 
 ## 5.2 Calculs indices ecologique par session/releve ----
-mat_session_espece_AM = func_matrice_especes_par_session(df_spe_corr6_AM, ref_spe = cd_nom, ref_session = session_id, ref_abond_spe = abond_spe, only_60spe = T, ref_list_florilege = taxon_liste_florilege, method = "abondance")
+mat_session_espece_AM = func_matrice_especes_par_session(df_spe_corr6_AM, 
+                                                         ref_spe = cd_nom, 
+                                                         ref_session = session_id,
+                                                         ref_abond_spe = abond_spe,
+                                                         only_60spe = T,
+                                                         ref_list_florilege = taxon_liste_florilege,
+                                                         method = "abondance")
 
-df_indices_diversite_AM = func_indices_div_taxo_mat(mat_session_espece_AM)
+df_indices_diversite = func_indices_div_taxo_mat(mat_session_espece_AM)
 
 # 6. SORTIE FINALE ----
 # Enleve les sessions sans aucune espece renseignee
 df_spe_corr = df_spe_corr6_AM %>% 
   filter(abond_spe != 0) 
 # Enleves les dataframes devenus inutiles
-rm(cd_nom_florilege, df_spe_corr,df_spe_corr2, df_spe_corr3, quadrat_cols, df_spe_corr4, ,df_spe_corr5_AM, df_spe_corr6_AM)
+rm(cd_nom_florilege, df_spe_corr2, df_spe_corr3, quadrat_cols, df_spe_corr4, df_spe_corr5_AM, df_spe_corr6_AM, df_taxref18, df_taxref18_red)
 
 ## 6.1 Alternative ----
 
@@ -161,7 +167,13 @@ if(F){
   # Calcul de l'abondance totale de chaque espece par sessions
   df_spe_corr6_GS = func_abond_spe(df_spe_corr5_GS)
   # Calcul de la matrice d'abondance d'especes par session
-  mat_session_espece_GS = func_matrice_especes_par_session(df_spe_corr6_GS,ref_spe = cd_nom,ref_session = session_id, ref_abond_spe = abond_spe, only_60spe = T, ref_list_florilege = taxon_liste_florilege, method = "abondance")
+  mat_session_espece_GS = func_matrice_especes_par_session(df_spe_corr6_GS,
+                                                           ref_spe = cd_nom,
+                                                           ref_session = session_id,
+                                                           ref_abond_spe = abond_spe,
+                                                           only_60spe = T,
+                                                           ref_list_florilege = taxon_liste_florilege,
+                                                           method = "abondance")
   # Calcul des indices ecologiques
   df_indices_diversite_GS = func_indices_div_taxo_mat(mat_session_espece_GS)
   # Enleve les sessions sans aucune especes renseignees
