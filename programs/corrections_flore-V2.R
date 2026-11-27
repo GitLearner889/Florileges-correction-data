@@ -9,7 +9,8 @@ source(here("functions","functions_operations_flore.R"))
 # 1. ELIMINATION DES OBSERVATIONS SANS ESPECE DETERMINEE ----
 # Existe un peu plus de 200 observations ou aucune espece n'est indique (cd_nom = 0 ou taxon = "A determiner")
 df_spe_corr1 = df_florilege_spe %>% 
-  filter(cd_nom != 0)
+  filter(cd_nom != 0) |> 
+  mutate(cd_nom = as.character(cd_nom))
 
 # 2. FOMRATAGE NOMMENCLATURE ESPECES LISTE FLORILEGES ----
 # Recupere les cd nom et les noms valides des especes de la liste Florileges
@@ -46,10 +47,10 @@ quadrat_cols <- c(paste0("taxon_count_Q", 1:10),"taxon_count_hors_quadrat")
 
 # Regroupe observations par cd_nom et espece, pour chaque quadrat garde l'infos de presence (valeur max), et garde une seule observation (arbitrairement, la premiere)
 
-df_spe_corr3 <- func_fusion_especes_redond(df_flore = df_spe_corr2, 
+df_spe_corr3 <- func_fusion_especes_redond(df_flore = df_spe_corr2,
                                            ref_session = session_id,
-                                           ref_spe = cd_nom, 
-                                           ref_observation = observation_id, 
+                                           ref_spe = cd_nom,
+                                           ref_observation = observation_id,
                                            quadrat_cols = quadrat_cols) %>%
   relocate(observation_id, session_id, cd_nom, taxon, taxon_nom_scientifique)
 
@@ -77,6 +78,7 @@ df_spe_corr3 =  df_spe_corr3 %>%
 # 4. CORRECTION CD_NOM DIFFERENTS MEME ESPECE ----
 # Import fichier taxref avec toutes les associations entre les cd_nom passes et actuels
 df_taxref18 = read_excel(here("data/rdata/data_flore","TaxonsRevusTaxref18.xlsx"))
+df_taxref18 = read_excel(here("data/rdata/data_flore/TaxonsRevusTaxref18_2026-11-27.xlsx"), col_types = rep("text",12))
 # Enleve les colonnes inutiles
 df_taxref18_red <- df_taxref18 %>% 
   dplyr::select(-id,-taxon) %>% 
@@ -85,7 +87,7 @@ df_taxref18_red <- df_taxref18 %>%
 
 # Ajoute les infos tax ref
 df_spe_corr4 = df_spe_corr3 %>% 
-  left_join(df_taxref18_red,by = "cd_nom")
+  left_join(df_taxref18_red, by = "cd_nom")
 # Renomme les colonnes pour mettre en avant les nomenclatures taxref
 df_spe_corr4 <- df_spe_corr4 %>% 
   rename(cd_nom_old = "cd_nom",
