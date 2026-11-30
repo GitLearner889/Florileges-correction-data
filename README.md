@@ -4,13 +4,13 @@
 
 Ce projet est organisé en 5 dossiers principaux, eux-mêmes divisés en sous-dossier. Ces 5 dossiers principaux sont les suivants :
 
-- **Data**: toutes les données utilisées dans le projet (données brutes florilèges, données TaxRef, données de traits, données de paysage, etc.).
+- **Data** : toutes les données utilisées dans le projet (données brutes florilèges, données TaxRef, données de traits, données de paysage, etc.).
 
-- **Functions**: bibliothèques de fonctions écrites à la main qui peuvent être mobilisées dans plusieurs codes différents.
+- **Functions** : bibliothèques de fonctions écrites à la main qui peuvent être mobilisées dans plusieurs codes différents.
 
-- **Output**: tables, figures, etc. qui ont été générées par les scripts de ce projet.
+- **Output** : tables, figures, etc. qui ont été générées par les scripts de ce projet.
 
-- **Programs**: tous les codes de support, i.e. qui ne servent pas à répondre à une question scientifique et/ou exploratoire. En particulier les codes qui servent à formater les données.
+- **Programs** : tous les codes de support, i.e. qui ne servent pas à répondre à une question scientifique et/ou exploratoire. En particulier les codes qui servent à formater les données.
 
 - **Scripts**: tous les codes qui ont une finalité propre : analyses, explorations, graphiques, etc.
 
@@ -22,11 +22,11 @@ Ce projet est organisé en 5 dossiers principaux, eux-mêmes divisés en sous-do
 
 - *correction_flore-V2* : enlève les données superflues, harmonise les noms d’espèces, fusionne les données redondantes et calcule les indices écologiques des relevés.
 
-- *filtre_gestion_NAper-V2* : harmonise et corrige les données de gestion, fusionne les sites identiques, créer des filtres sur la période des relevés, la position des sites et ajoute des données relatives aux région écologiques et administratives.
+- *filtre_gestion_NAper-V2* : harmonise et corrige les données de gestion, fusionne les sites identiques, crée des filtres sur la période des relevés, la position des sites et ajoute des données relatives aux régions écologiques et administratives.
 
 - *data_paysage* : extrait et calcule les données de paysages OSO.
 
-- *creation_donnees_AN* : crée un jeu de données prêt pour l’analyse en fusionnant toutes les données précédement récupérées, formatées et corrigées, en y ajoutant les valeurs de traits par relevés, et en filtrant les gestions a priori non intéressantes (fauche & pâturage, gestion incomplète).
+- *creation_donnees_AN* : crée un jeu de données prêt pour l’analyse en fusionnant toutes les données précédemment récupérées, formatées et corrigées, en y ajoutant les valeurs de traits par relevés, et en filtrant les gestions a priori non intéressantes (fauche & pâturage, gestion incomplète).
 
 - *palettes_gestions-V2* : ensemble de palettes codées pour être utilisées dans des graphiques (sur la compatibilité des gestions & les pratiques de gestions).
 
@@ -42,11 +42,11 @@ Ce projet est organisé en 5 dossiers principaux, eux-mêmes divisés en sous-do
 
 ## Data
 
-Le dossier data rassemblent plusieurs sous-sous-dossier eux-mêmes inclus dans le sous-dossier rdata.
+Le dossier **data** rassemble plusieurs sous-sous-dossiers eux-mêmes inclus dans le sous-dossier rdata.
 
 - *cartes-shapefile* : ensemble des dossiers shapefile sur les biogéorégions, les grandes régions écologiques, les départements français et les régions françaises
 
-- *data_analyse* : jeux de données Florilèges possibles d'être utilisées directement pour l'analyse.
+- *data_analyse* : jeux de données Florilèges possibles d'être utilisés directement pour l'analyse.
 
 - *data_flore* : données relatives à la flore, c'est-à-dire, table de correspondances TaxRef & tables de traits.
 
@@ -54,4 +54,4 @@ Le dossier data rassemblent plusieurs sous-sous-dossier eux-mêmes inclus dans l
 
 - *data_paysage* : données OSO 2021.
 
-- *tables_filtres* : tables pour effectuer les filtres des données, c'est-à-dire, deux tables pour tester la compatibilités de la fauche et du pâturage, une table sur les relevés redondants et une tables sur les sites identiques.
+- *tables_filtres* : tables pour effectuer les filtres des données, c'est-à-dire, deux tables pour tester la compatibilité de la fauche et du pâturage, une table sur les relevés redondants et une table sur les sites identiques.
