@@ -95,14 +95,14 @@ df_Flg_sessions = df_Flg_sessions %>%
 
 ##### 1.4 Ajout des indices quantitatifs #####
 df_Flg_sessions = df_Flg_sessions %>%
-  left_join(df_indices_diversite_AM, by = "session_id")
+  left_join(df_indices_diversite, by = "session_id")
  
 ##### 1.5 Ajout du paysage #####
 df_Flg_sessions = df_Flg_sessions %>%
   left_join(df_lndscp_osoQGIS_wide_500m, by = "site_id")
 
 ##### 1.6 Calcul des traits ####
-df_Flg_spe = df_spe_corr_AM %>% # Ne garde que les sessions non exlcues
+df_Flg_spe = df_spe_corr %>% # Ne garde que les sessions non exlcues
   filter(session_id %in% df_Flg_sessions$session_id)
 
 ###### 1.6.1 Uniquement florileges ####
