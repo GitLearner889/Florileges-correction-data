@@ -3,12 +3,11 @@ is.spatial = T # pour charger les packages qui gere les donnees spatiales
 test_graph = exists("show_graph")
 test_table = exists("show_tables")
 
-source(here::here("programs","libraries.R"))
+source(here::here("programs/libraries.R"))
 if(!exists("df_florilege_ssm")){source(here("programs","data_recovery.R"))} # recupere les donnees si elles n'ont pas deja ete extraites
-source(here("programs","mise_en_forme-V3.R")) # pour mettre en forme les variables
-source(here("functions","functions_positions_std_V1.1.R")) # pour partie 7 pour corriger les donnees de position
-if(test_graph){source(here("functions","functions_graph.R"))} # uniquement si utilise test graphiques
-
+source(here("functions/mise_en_forme-V3.R")) # pour mettre en forme les variables
+source(here("functions/functions_positions_std_V1.1.R")) # pour partie 7 pour corriger les donnees de position
+if(test_graph){source(here("functions/functions_graph.R"))} # uniquement si utilise test graphiques
 
 
 # Donnees historiques pour corriger
